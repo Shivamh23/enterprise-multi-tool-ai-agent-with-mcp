@@ -8,7 +8,6 @@ from langchain_groq import ChatGroq
 from langchain_tavily import TavilySearch
 from langchain.agents import create_agent
 from langchain.tools import tool
-from langchain.agents import create_agent
 
 ## LLM  & Tavily Search Integration
 
