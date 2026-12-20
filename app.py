@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from uuid import uuid4
 from langchain_core.tools import tool
 from langchain_groq import ChatGroq
 from langchain_tavily import TavilySearch
@@ -20,12 +21,24 @@ agent = create_react_agent(llm, tools, checkpointer=MemorySaver())
 app = FastAPI()
 
 @app.post("/chat")
-def chat(message: str):
+def chat(message: str, thread_id: str = None):
+
+    if thread_id is None:
+        thread_id = str(uuid4())
+
     result = agent.invoke(
         {"messages": [("user", message)]},
-        config={"configurable": {"thread_id": "1"}},
+        config={
+            "configurable": {
+                "thread_id": thread_id
+            }
+        },
     )
-    return {"response": result["messages"][-1].content}
+
+    return {
+        "response": result["messages"][-1].content,
+        "thread_id": thread_id
+    }
 
 if __name__ == "__main__":
     import uvicorn
