@@ -1,7 +1,7 @@
 [project]
 name = "multi-tool-ai-agent-with-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "Multi-Tool AI Agent integrating MCP Servers, FastAPI, Tavily Search, Calculator and Streamlit"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -14,4 +14,9 @@ dependencies = [
     "langsmith>=0.16.12",
     "python-dotenv>=1.2.4",
     "streamlit>=1.68.0",
+    "mcp",
+"langchain-mcp-adapters",
+"fastapi",
+"uvicorn[standard]",
+"requests",
 ]
